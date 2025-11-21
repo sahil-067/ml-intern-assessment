@@ -23,4 +23,11 @@ def test_short_text():
     generated_text = model.generate()
     assert isinstance(generated_text, str)
 
+def test_unknown_words():
+    # This test ensures fit works with unknown characters which are cleaned.
+    model = TrigramModel()
+    text = "Hello @world! #python"
+    model.fit(text)
+    # 'hello' 'world' 'python' should be in counts
+    assert model.counts['<START>']['<START>']['hello'] == 1
 
